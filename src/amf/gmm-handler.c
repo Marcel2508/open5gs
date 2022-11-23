@@ -1189,6 +1189,7 @@ int gmm_handle_ul_nas_transport(amf_ue_t *amf_ue,
 
     case OGS_NAS_PAYLOAD_CONTAINER_SMS:
     case OGS_NAS_PAYLOAD_CONTAINER_LPP:
+        ogs_info("FORWARD amf_ue_n1_n2_subscription_forward");
         ogs_assert(OGS_OK == amf_ue_n1_n2_subscription_forward(amf_ue,payload_container_type->value,payload_container));
         return OGS_OK;
         break;

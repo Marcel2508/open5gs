@@ -177,7 +177,7 @@ bool amf_ue_n1_n2_send_request(N1_N2_Subscription_t *sub, ogs_nas_payload_contai
     datap = ogs_calloc(1,sizeof(N1_N2_Notify_Data_t));
     datap->msg = msg;
     datap->req = request;
-
+    ogs_info("FORWARD CALL ogs_sbi_client_send_request");
     rc = ogs_sbi_client_send_request(
             sub->client, amf_ue_n1_n2_request_callback, request, datap);
 
