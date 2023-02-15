@@ -446,6 +446,13 @@ void ogs_metrics_inst_free(ogs_metrics_inst_t *inst)
 
 void ogs_metrics_inst_set(ogs_metrics_inst_t *inst, int val)
 {
+    if(inst == NULL)
+        return;
+
+    ogs_assert(inst);
+    ogs_assert(inst->spec);
+    ogs_assert(inst->spec->type);
+
     switch (inst->spec->type) {
     case OGS_METRICS_METRIC_TYPE_GAUGE:
         prom_gauge_set(inst->spec->prom, (double)val, (const char **)inst->label_values);
@@ -458,6 +465,13 @@ void ogs_metrics_inst_set(ogs_metrics_inst_t *inst, int val)
 
 void ogs_metrics_inst_reset(ogs_metrics_inst_t *inst)
 {
+    if(inst == NULL)
+        return;
+
+    ogs_assert(inst);
+    ogs_assert(inst->spec);
+    ogs_assert(inst->spec->type);
+
     switch (inst->spec->type) {
     case OGS_METRICS_METRIC_TYPE_COUNTER:
         prom_counter_add(inst->spec->prom, 0.0, (const char **)inst->label_values);
@@ -473,6 +487,13 @@ void ogs_metrics_inst_reset(ogs_metrics_inst_t *inst)
 
 void ogs_metrics_inst_add(ogs_metrics_inst_t *inst, int val)
 {
+    if(inst == NULL)
+        return;
+
+    ogs_assert(inst);
+    ogs_assert(inst->spec);
+    ogs_assert(inst->spec->type);
+
     switch (inst->spec->type) {
     case OGS_METRICS_METRIC_TYPE_COUNTER:
         ogs_assert(val >= 0);
