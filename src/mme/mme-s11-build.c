@@ -108,10 +108,17 @@ ogs_pkbuf_t *mme_s11_build_create_session_request(
     memset(&mme_s11_teid, 0, sizeof(ogs_gtp2_f_teid_t));
     mme_s11_teid.interface_type = OGS_GTP2_F_TEID_S11_MME_GTP_C;
     mme_s11_teid.teid = htobe32(mme_ue->mme_s11_teid);
-    rv = ogs_gtp2_sockaddr_to_f_teid(
+    if(ogs_gtp_self()->gtpc_adv_addr != NULL){
+        rv = ogs_gtp2_sockaddr_to_f_teid(
+            ogs_gtp_self()->gtpc_adv_addr, ogs_gtp_self()->gtpc_addr6,
+            &mme_s11_teid, &len);
+        ogs_assert(rv == OGS_OK);
+    }else{
+        rv = ogs_gtp2_sockaddr_to_f_teid(
             ogs_gtp_self()->gtpc_addr, ogs_gtp_self()->gtpc_addr6,
             &mme_s11_teid, &len);
-    ogs_assert(rv == OGS_OK);
+        ogs_assert(rv == OGS_OK);
+    }
     req->sender_f_teid_for_control_plane.presence = 1;
     req->sender_f_teid_for_control_plane.data = &mme_s11_teid;
     req->sender_f_teid_for_control_plane.len = len;

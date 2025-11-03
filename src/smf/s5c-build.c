@@ -86,9 +86,15 @@ ogs_pkbuf_t *smf_s5c_build_create_session_response(
         ogs_assert_if_reached();
     }
     smf_s5c_teid.teid = htobe32(sess->smf_n4_teid);
-    rv = ogs_gtp2_sockaddr_to_f_teid(
+    if(ogs_gtp_self()->gtpc_adv_addr != NULL){
+        rv = ogs_gtp2_sockaddr_to_f_teid(
+            ogs_gtp_self()->gtpc_adv_addr, ogs_gtp_self()->gtpc_addr6,
+            &smf_s5c_teid, &len);
+    }else{
+        rv = ogs_gtp2_sockaddr_to_f_teid(
             ogs_gtp_self()->gtpc_addr, ogs_gtp_self()->gtpc_addr6,
             &smf_s5c_teid, &len);
+    }
     if (rv != OGS_OK) {
         ogs_error("ogs_gtp2_sockaddr_to_f_teid() failed");
         goto cleanup;

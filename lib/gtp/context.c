@@ -51,6 +51,9 @@ void ogs_gtp_context_final(void)
     ogs_gtp_node_remove_all(&self.gtpu_peer_list);
     ogs_pool_final(&pool);
 
+    if(self.gtpc_adv_addr != NULL)
+        ogs_free(self.gtpc_adv_addr);
+
     context_initialized = 0;
 }
 
@@ -195,6 +198,35 @@ int ogs_gtp_context_parse_config(const char *local, const char *remote)
                                     } else if (!strcmp(
                                                 server_key, "e_cell_id")) {
                                         /* Nothing */
+                                    } else if (!strcmp(server_key,
+                                                "advertise")) {
+                                        ogs_yaml_iter_t advertise_iter;
+                                        ogs_yaml_iter_recurse(
+                                                &server_iter, &advertise_iter);
+                                        ogs_assert(ogs_yaml_iter_type(
+                                                    &advertise_iter) !=
+                                                YAML_MAPPING_NODE);
+
+                                        do {
+                                            if (ogs_yaml_iter_type(
+                                                        &advertise_iter) ==
+                                                    YAML_SEQUENCE_NODE) {
+                                                if (!ogs_yaml_iter_next(
+                                                            &advertise_iter))
+                                                    break;
+                                            }
+
+                                            const char *advAddr =
+                                                ogs_yaml_iter_value(
+                                                        &advertise_iter);
+                                            addr = NULL;
+                                            rv = ogs_addaddrinfo(&addr,
+                                            family, advAddr, port, 0);
+                                            ogs_assert(rv == OGS_OK);
+                                            self.gtpc_adv_addr = addr;
+                                        } while (ogs_yaml_iter_type(
+                                                    &advertise_iter) ==
+                                                YAML_SEQUENCE_NODE);
                                     } else
                                         ogs_warn("unknown key `%s`",
                                                 server_key);
